@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>◈ STRADDLE COMMAND DECK ◈</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #05060a; color: #00fff9;
+    font-family: Consolas, 'Courier New', monospace;
+  }
+  header {
+    padding: 18px 24px; border-bottom: 1px solid #12233a;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  h1 { margin: 0; color: #ff00c8; font-size: 20px; letter-spacing: 1px; text-shadow: 0 0 8px #ff00c8aa; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 24px; border-bottom: 1px solid #12233a; }
+  .tab {
+    background: #0a0e17; color: #00fff9; border: 1px solid #12233a;
+    padding: 8px 14px; cursor: pointer; font-size: 12px; letter-spacing: .5px;
+    border-radius: 3px; transition: all .15s ease;
+  }
+  .tab:hover { border-color: #00fff9; box-shadow: 0 0 6px #00fff966; }
+  .tab.active { background: #00fff9; color: #05060a; font-weight: bold; }
+  iframe { width: 100%; height: calc(100vh - 130px); border: none; display: block; background: #05060a; }
+  .stats { padding: 6px 24px 0; font-size: 11px; color: #faff00; opacity: .85; }
+</style>
+</head>
+<body>
+<header>
+  <h1>◈ STRADDLE COMMAND DECK — SHORT STRADDLE x INDIA VIX ◈</h1>
+</header>
+<div style="padding:12px 24px 0; font-size:11px; color:#78849a;">Underlying</div>
+<div class="tabs" id="index-selector"></div>
+<div class="stats" id="stats"></div>
+<div class="stats" id="caveat" style="color:#ff5a5a;"></div>
+<div class="tabs" id="tabs"></div>
+<div class="tabs" id="tabs-ic" style="border-color:#ff00c8"></div>
+<iframe id="viewer" src=""></iframe>
+
+<script>
+function chartSet(suffix) {
+  const f = (name) => suffix ? name.replace(".html", `_${suffix}.html`) : name;
+  return {
+    straddleCharts: [
+      { label: "HEATMAP — TOTAL",    file: f("plot_heatmap_total.html") },
+      { label: "HEATMAP — CE",       file: f("plot_heatmap_ce.html") },
+      { label: "HEATMAP — PE",       file: f("plot_heatmap_pe.html") },
+      { label: "4D SCATTER — TOTAL", file: f("plot_4d_scatter_total.html") },
+      { label: "4D SCATTER — CE",    file: f("plot_4d_scatter_ce.html") },
+      { label: "4D SCATTER — PE",    file: f("plot_4d_scatter_pe.html") },
+      { label: "VIX GRID — TOTAL",   file: f("plot_vix_grid_total.html") },
+      { label: "VIX GRID — CE",      file: f("plot_vix_grid_ce.html") },
+      { label: "VIX GRID — PE",      file: f("plot_vix_grid_pe.html") },
+    ],
+    ironCondorCharts: [
+      { label: "◈ IRON CONDOR HEATMAP", file: f("plot_heatmap_ironcondor.html") },
+    ],
+  };
+}
+
+const INDICES = [
+  {
+    key: "NIFTY", label: "NIFTY", suffix: "",
+    stats: "STRADDLE router (VIX-regime + skip Wed): mean ₹475/day · win 72% · daily Sharpe 0.29 → <b>annualized 4.58</b> · n=475 days &nbsp;|&nbsp; IRON CONDOR router (modeled, capped tail + hedge cost): mean ₹281/day · win 63% · annualized Sharpe 2.69 · n=475 days",
+    caveat: "In-sample only (regime config fit and evaluated on the same 475 days) — see PAPER_TRADING_PLAYBOOK.md before sizing capital. ⚠ STRESS TEST (new): walk-forward OOS (rolling re-fit, not a single split) → Sharpe 4.58→1.06, win rate 72%→45.1% — worst collapse of all 3 indices, and the first time NIFTY was ever checked OOS. Slippage flips IC to a net loser (Sharpe -0.90); real Black-Scholes wing pricing (real spot+VIX, not flat 5%) makes IC lose money outright (Sharpe -6.71). Straddle-only survives slippage (Sharpe 3.13). See Playbook §9.",
+  },
+  {
+    key: "BANKNIFTY", label: "BANKNIFTY", suffix: "BANKNIFTY",
+    stats: "Regime-fit on <b>post-2024-11-20 data only</b> (NSE dropped BANKNIFTY weekly expiry that day — SEBI single-weekly-index-per-exchange rule — now monthly-only, last Tuesday). STRADDLE: mean ₹574/day · win 68% · annualized Sharpe 2.94 · n=374 days &nbsp;|&nbsp; IRON CONDOR (lot=30): mean ₹914/day · win 67% · annualized Sharpe 5.77. No weak weekday found (unlike NIFTY's Wednesday).",
+    caveat: "⚠ Out-of-sample check: config fit on first 70% of post-cutover days (ann. Sharpe 5.20) collapses to 0.95 on the held-out last 30%. Thin sample (only ~374 days exist in the current monthly-only regime) — treat headline numbers as optimistic, not a deployable edge yet. ⚠ STRESS TEST (new): rolling walk-forward actually recovers to Sharpe 2.30/69% win (better than the single-split 0.95 — that split may've hit an unlucky window). But real Black-Scholes wing pricing is catastrophic here: monthly options carry far more time value than weekly, so real hedge cost (₹10,703/trade vs the flat model's ₹73) makes IC a severe loser (Sharpe -16.79). See Playbook §9.",
+  },
+  {
+    key: "SENSEX", label: "SENSEX", suffix: "SENSEX",
+    stats: "Weekly expiry throughout (Fri→Tue→Thu day changes handled in DTE calc). STRADDLE: mean ₹799/day · win 61% · annualized Sharpe 3.79 · n=587 days &nbsp;|&nbsp; IRON CONDOR (lot=20): mean ₹1092/day · win 61% · annualized Sharpe 5.89. No weak weekday found.",
+    caveat: "⚠ Out-of-sample check: config fit on first 70% of days (ann. Sharpe 4.87) collapses to 1.16 on the held-out last 30%. Same overfitting pattern as BANKNIFTY — regime config is not yet validated out-of-sample. ⚠ STRESS TEST (new): walk-forward recovers to Sharpe 2.49/60% win. Real Black-Scholes wing pricing turns IC into a loser (Sharpe -0.89, mean -₹200/day) vs the flat-model's optimistic +5.89. See Playbook §9.",
+  },
+];
+
+const idxSelEl = document.getElementById("index-selector");
+const tabsEl = document.getElementById("tabs");
+const tabsIcEl = document.getElementById("tabs-ic");
+const statsEl = document.getElementById("stats");
+const caveatEl = document.getElementById("caveat");
+const viewer = document.getElementById("viewer");
+
+function buildTabs(charts, container, prefix, activeColor) {
+  container.innerHTML = "";
+  charts.forEach((c, i) => {
+    const btn = document.createElement("div");
+    btn.className = "tab";
+    btn.id = prefix + i;
+    btn.textContent = c.label;
+    btn.onclick = () => selectTab(prefix, i, charts, activeColor);
+    container.appendChild(btn);
+  });
+}
+
+function selectTab(prefix, i, charts, activeColor) {
+  document.querySelectorAll("#tabs .tab, #tabs-ic .tab").forEach(t => { t.classList.remove("active"); t.style.background = ""; t.style.color = ""; });
+  const el = document.getElementById(prefix + i);
+  el.classList.add("active");
+  el.style.background = activeColor;
+  el.style.color = "#05060a";
+  viewer.src = charts[i].file;
+}
+
+function selectIndex(idx) {
+  document.querySelectorAll("#index-selector .tab").forEach(t => { t.classList.remove("active"); t.style.background = ""; t.style.color = ""; });
+  document.getElementById("idx-" + idx.key).classList.add("active");
+  document.getElementById("idx-" + idx.key).style.background = "#00fff9";
+  document.getElementById("idx-" + idx.key).style.color = "#05060a";
+
+  statsEl.innerHTML = idx.stats;
+  caveatEl.innerHTML = idx.caveat;
+
+  const { straddleCharts, ironCondorCharts } = chartSet(idx.suffix);
+  buildTabs(straddleCharts, tabsEl, "tab-", "#00fff9");
+  buildTabs(ironCondorCharts, tabsIcEl, "tab-ic-", "#ff00c8");
+  selectTab("tab-", 0, straddleCharts, "#00fff9");
+}
+
+INDICES.forEach((idx) => {
+  const btn = document.createElement("div");
+  btn.className = "tab";
+  btn.id = "idx-" + idx.key;
+  btn.textContent = idx.label;
+  btn.onclick = () => selectIndex(idx);
+  idxSelEl.appendChild(btn);
+});
+
+selectIndex(INDICES[0]);
+</script>
+</body>
+</html>
