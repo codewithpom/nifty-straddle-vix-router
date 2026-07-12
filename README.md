@@ -6,6 +6,22 @@ If you only read one section, read **[Out-of-Sample Reality Check](#out-of-sampl
 
 > ⚠️ **Not financial advice.** This is a research/education project. Nothing here is a recommendation to trade. See [Limitations](#limitations--honest-caveats).
 
+**🔴 Live interactive dashboard**: [codewithpom.github.io/nifty-straddle-vix-router](https://codewithpom.github.io/nifty-straddle-vix-router/) — click-through Plotly dashboards (heatmaps, 3D scatter, VIX-grid slider), not just static images.
+
+---
+
+## Dashboard Screenshots
+
+| Command deck (regime router + ticker switch) | Time × SL heatmap (click a cell → equity curve) |
+|---|---|
+| ![Straddle command deck](docs/images/dashboard_index.png) | ![Time x SL heatmap](docs/images/dashboard_heatmap.png) |
+
+| 4D scatter (Time × SL × VIX × PnL) | VIX-grid animated surface (slider scans VIX 0→30) |
+|---|---|
+| ![4D scatter](docs/images/dashboard_scatter3d.png) | ![VIX grid surface](docs/images/dashboard_vixgrid.png) |
+
+All four are live and clickable at the [hosted dashboard](https://codewithpom.github.io/nifty-straddle-vix-router/) — these screenshots are just a static preview.
+
 ---
 
 ## TL;DR Results (in-sample, 475 trading days, NIFTY unless noted)
@@ -101,7 +117,7 @@ python straddle_vix_heatmap.py --mock --show-plots
 python straddle_vix_heatmap.py --live --start-date 2024-01-01 --end-date 2026-07-10
 ```
 
-Small curated result CSVs (`router_daily_pnl*.csv`, `robust_combo_daily_pnl.csv`, `walk_forward_robustness_grid.csv`, `spot_close_*.csv`) are committed directly so the numbers above are reproducible without re-running the full sweep. The large raw sweep outputs and the 30 generated interactive HTML dashboards (5–11MB each) are `.gitignore`'d — regenerate them by running the scripts above.
+Small curated result CSVs (`router_daily_pnl*.csv`, `robust_combo_daily_pnl.csv`, `walk_forward_robustness_grid.csv`, `spot_close_*.csv`) are committed directly so the numbers above are reproducible without re-running the full sweep. The large raw sweep outputs and BANKNIFTY/SENSEX dashboard variants (5–11MB each) are `.gitignore`'d on `main` — regenerate them by running the scripts above. The NIFTY dashboard set is separately deployed to the `gh-pages` branch and served live at the link above.
 
 ---
 
