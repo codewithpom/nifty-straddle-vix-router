@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.claude/
+
+# Large regeneratable chart HTMLs (each 5-11MB, run the scripts to rebuild)
+plot_*.html
+index.html
+
+# Large raw/intermediate datasets (regeneratable via straddle_vix_heatmap.py / multi_index_analysis.py)
+straddle_pnl_multiyear.csv
+straddle_pnl_raw*.csv
+straddle_pnl_final_*.csv
+straddle_pnl_long.csv
+
+PAPER_TRADING_PLAYBOOK.html

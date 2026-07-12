@@ -1,0 +1,141 @@
+{
+  "BANKNIFTY": {
+    "legacy_weekly_segment": {
+      "n_days": 215,
+      "mean_pnl_all_configs": 180.5645542635659,
+      "note": "pre-2024-11-20 weekly-expiry product, discontinued -- descriptive only, not fit"
+    },
+    "regime_fit": {
+      "ticker": "BANKNIFTY",
+      "label": "post-2024-11-20 (monthly-only, current product)",
+      "cutoffs": [
+        13.49500036239624,
+        15.657999801635741
+      ],
+      "per_bucket": {
+        "LOW": [
+          "10:15",
+          60
+        ],
+        "MID": [
+          "10:45",
+          70
+        ],
+        "HIGH": [
+          "09:16",
+          10
+        ]
+      },
+      "exclude_weekdays": [],
+      "n_train_days": 262,
+      "n_test_days": 113,
+      "train_stats": {
+        "n": 262,
+        "mean": 701.2232824427481,
+        "std": 2141.2396939542823,
+        "win_rate": 0.7290076335877863,
+        "daily_sharpe": 0.3274847203807347,
+        "annualized_sharpe": 5.198658769805698,
+        "daily_sortino": 0.45702389510688096,
+        "annualized_sortino": 7.255029418001258
+      },
+      "test_stats": {
+        "n": 112,
+        "mean": 277.32589285714283,
+        "std": 4624.572871784014,
+        "win_rate": 0.5803571428571429,
+        "daily_sharpe": 0.0599678933700442,
+        "annualized_sharpe": 0.9519607950334561,
+        "daily_sortino": 0.11598317398436686,
+        "annualized_sortino": 1.8411758077834268
+      }
+    },
+    "full_sample_straddle_stats": {
+      "n": 374,
+      "mean": 574.2807486631016,
+      "std": 3100.064887010698,
+      "win_rate": 0.6844919786096256,
+      "daily_sharpe": 0.1852479769276261,
+      "annualized_sharpe": 2.940720466969979,
+      "daily_sortino": 0.257881699356248,
+      "annualized_sortino": 4.093745065028147
+    },
+    "full_sample_ic_stats": {
+      "n": 374,
+      "mean": 914.2098930481284,
+      "std": 2515.9682493288915,
+      "win_rate": 0.6657754010695187,
+      "daily_sharpe": 0.36336304851700113,
+      "annualized_sharpe": 5.768209572037693,
+      "daily_sortino": 0.7616876390036635,
+      "annualized_sortino": 12.091416417093813
+    }
+  },
+  "SENSEX": {
+    "regime_fit": {
+      "ticker": "SENSEX",
+      "label": "full history",
+      "cutoffs": [
+        14.504000091552735,
+        15.991999816894532
+      ],
+      "per_bucket": {
+        "LOW": [
+          "09:16",
+          20
+        ],
+        "MID": [
+          "09:45",
+          90
+        ],
+        "HIGH": [
+          "09:16",
+          100
+        ]
+      },
+      "exclude_weekdays": [],
+      "n_train_days": 410,
+      "n_test_days": 177,
+      "train_stats": {
+        "n": 410,
+        "mean": 1044.6512195121952,
+        "std": 3406.341759670955,
+        "win_rate": 0.6341463414634146,
+        "daily_sharpe": 0.30667833506321635,
+        "annualized_sharpe": 4.868367642411663,
+        "daily_sortino": 0.671775097441745,
+        "annualized_sortino": 10.66409906878224
+      },
+      "test_stats": {
+        "n": 177,
+        "mean": 230.5141242937853,
+        "std": 3153.159618662728,
+        "win_rate": 0.559322033898305,
+        "daily_sharpe": 0.07310575808767575,
+        "annualized_sharpe": 1.1605179318410335,
+        "daily_sortino": 0.1161092288450128,
+        "annualized_sortino": 1.8431768666603474
+      }
+    },
+    "full_sample_straddle_stats": {
+      "n": 587,
+      "mean": 799.1618398637138,
+      "std": 3350.2846696901915,
+      "win_rate": 0.6115843270868825,
+      "daily_sharpe": 0.23853550329429593,
+      "annualized_sharpe": 3.7866337234580127,
+      "daily_sortino": 0.4651531445242621,
+      "annualized_sortino": 7.384077251825301
+    },
+    "full_sample_ic_stats": {
+      "n": 587,
+      "mean": 1091.7972742759796,
+      "std": 2944.809281526723,
+      "win_rate": 0.6081771720613288,
+      "daily_sharpe": 0.37075313539827687,
+      "annualized_sharpe": 5.885523564367793,
+      "daily_sortino": 0.8465503992788491,
+      "annualized_sortino": 13.438570972645607
+    }
+  }
+}
